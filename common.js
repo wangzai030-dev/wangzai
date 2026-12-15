@@ -28,13 +28,14 @@ export const STATUS = { pending: "待審核", active: "啟用", disabled: "停�
 //   file：檔名   label：選單文字   roles：哪些角色看得到（null = 所有已核准的人）
 // ---------------------------------------------------------------
 export const PAGES = [
-  { file: "home.html",      label: "首頁",     roles: null },
-  { file: "customers.html", label: "客戶主檔", roles: null },
-  { file: "products.html",  label: "產品主檔", roles: ["admin", "production"] },
-  // { file: "orders.html",   label: "接單",     roles: ["admin", "sales"] },
-  { file: "members.html",   label: "會員管理", roles: ["admin"] }
+  { file: "home.html",      label: "首頁",         roles: null },
+  { file: "customers.html", label: "客戶主檔",     roles: null },
+  { file: "products.html",  label: "產品主檔",     roles: ["admin", "production"] },
+  { file: "purchases.html", label: "採購進貨",     roles: ["admin", "warehouse", "production"] },
+  { file: "sales.html",     label: "銷售出貨",     roles: ["admin", "sales", "warehouse"] },
+  { file: "bom.html",       label: "BOM 物料清單", roles: ["admin", "production"] },
+  { file: "members.html",   label: "會員管理",     roles: ["admin"] }
 ];
-
 export let currentUser = null;      // Firebase 登入的使用者
 export let currentProfile = null;   // users 集合裡的資料：{ name, email, role, status }
 
